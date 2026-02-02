@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="kiosk" id="kiosk">
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="kio">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <div class="brand-title">Avaliação do Atendimento</div>
+          <div class="brand-sub">Toque numa opção</div>
+        </div>
+      </div>
+
+      <div class="clock" id="clock" aria-label="Hora"></div>
+    </header>
+
+    <!-- BOTÕES -->
+    <main class="kiosk-grid" aria-label="Opções de satisfação">
+      <button class="tile tile-good" data-value="Muito Satisfeito" aria-label="Muito satisfeito">
+        <div class="tile-inner">
+          <div class="emoji">😁</div>
+          <div class="label">Muito Satisfeito</div>
+        </div>
+      </button>
+
+      <button class="tile tile-ok" data-value="Satisfeito" aria-label="Satisfeito">
+        <div class="tile-inner">
+          <div class="emoji">🙂</div>
+          <div class="label">Satisfeito</div>
+        </div>
+      </button>
+
+      <button class="tile tile-bad" data-value="Insatisfeito" aria-label="Insatisfeito">
+        <div class="tile-inner">
+          <div class="emoji">🙁</div>
+          <div class="label">Insatisfeito</div>
+        </div>
+      </button>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="kiosk-footer">
+      Obrigado pela sua opinião
+    </footer>
+
+  </div>
+</div>
+
+<script>
+  const clock = document.getElementById("clock");
+  if (clock){
+    const tick = () => {
+      const d = new Date();
+      clock.textContent = d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    };
+    tick();
+    setInterval(tick, 10000);
+  }
+</script>
+
+{% endblock %}
